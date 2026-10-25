@@ -1,12 +1,10 @@
-table 50100 Emp
+table 50104 EmployeeTable
 {
-    Caption = 'Employee Table';
-    Description = 'My Table Description';
     DataClassification = ToBeClassified;
     
     fields
     {
-        field(1;"emp code"; code[20])
+        field(1;"emp id"; Integer)
         {
             DataClassification = ToBeClassified;
             
@@ -60,18 +58,15 @@ table 50100 Emp
             
         }
 
-
-
+   
+    
+    
     }
-
-    // help indexing to increase performance of the table
     
     keys
     {
-        // this is the primary key of the table
-        key(Key1; "emp code", "emp name")
+        key(Key1; "emp id")
         {
-            // cluster the primary key to increase performance. It is recommended to cluster the primary key of the table. This means that the data in the table will be physically stored in the order of the primary key. This can improve performance for queries that filter or sort by the primary key. Using a cluster key Helps to speed up the retrieval of data from the table, especially for large tables. It can also improve the performance of joins and aggregations that involve the clustered key.
             Clustered = true;
         }
     }
@@ -86,22 +81,23 @@ table 50100 Emp
     
     trigger OnInsert()
     begin
-        
+        Message('Record inserted successfully.');
     end;
     
     trigger OnModify()
     begin
-        
+        Message('Record modified successfully.');
+
     end;
     
     trigger OnDelete()
     begin
-        
+        Message('Record deleted successfully.');
     end;
     
     trigger OnRename()
     begin
-        
+        Message('Record renamed successfully.');
     end;
     
 }
