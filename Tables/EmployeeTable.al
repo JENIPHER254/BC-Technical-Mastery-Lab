@@ -1,6 +1,8 @@
 table 50104 EmployeeTable
 {
     DataClassification = ToBeClassified;
+    Caption = 'Employee Table';
+    Description = 'This table stores employee information.';
     
     fields
     {
