@@ -11,6 +11,7 @@ table 50104 EmployeeTable
             DataClassification = ToBeClassified;
             
         }
+        
         field(2;"emp name"; text[100])
         {
             DataClassification = ToBeClassified;
