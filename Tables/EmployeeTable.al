@@ -3,6 +3,7 @@ table 50104 EmployeeTable
     DataClassification = ToBeClassified;
     Caption = 'Employee Table';
     Description = 'This table stores employee information.';
+    DataCaptionFields = "emp code";
 
     fields
     {
@@ -43,7 +44,7 @@ table 50104 EmployeeTable
             caption = 'Employee Phone';
             Description = 'Phone number of the employee.';
             notblank = true;
-
+           
         }
         field(5; "emp email"; text[100])
         {
@@ -51,6 +52,7 @@ table 50104 EmployeeTable
             caption = 'Employee Email';
             Description = 'Email address of the employee.';
             notblank = true;
+            
 
         }
         field(6; "emp department"; text[50])

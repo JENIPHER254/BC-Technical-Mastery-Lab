@@ -77,16 +77,41 @@ page 50103 EmployeeCardPage
     {
         area(Processing)
         {
-            action(ActionName)
+            action(SaveEmployee)
             {
+                Caption = 'Save Employee';
+                ApplicationArea = All;
+                Image = Save;
 
                 trigger OnAction()
                 begin
-
+                    CurrPage.SaveRecord();
                 end;
             }
         }
     }
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    var
+        EmployeeSetup: Record EmployeeSetupTable;
+        NoSeries: Codeunit "No. Series";
+        EmployeeIDNo: Code[20];
+    begin
+        if not EmployeeSetup.Get('SETUP') then
+            Error('Employee Setup record not found.');
+
+        EmployeeSetup.TestField("Employee ID Nos");
+        EmployeeSetup.TestField("Employee Code Nos");
+
+        if Rec."emp id" = 0 then begin
+            EmployeeIDNo := NoSeries.GetNextNo(EmployeeSetup."Employee ID Nos", WorkDate());
+            if not Evaluate(Rec."emp id", EmployeeIDNo) then
+                Error('Employee ID No. Series must generate a numeric value. Generated value: %1', EmployeeIDNo);
+        end;
+
+        if Rec."emp code" = '' then
+            Rec."emp code" := NoSeries.GetNextNo(EmployeeSetup."Employee Code Nos", WorkDate());
+    end;
 
     var
         myInt: Integer;
