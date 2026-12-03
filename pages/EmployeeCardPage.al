@@ -12,6 +12,10 @@ page 50103 EmployeeCardPage
             group(PersonalInfo)
             {
                 Caption = 'Personal Information';
+                field("emp code"; rec."emp code")
+                {
+                    
+                }
                 field("emp id"; rec."emp id")
                 {
                     

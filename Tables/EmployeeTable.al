@@ -11,6 +11,11 @@ table 50104 EmployeeTable
             DataClassification = ToBeClassified;
             
         }
+        field(11;"emp code"; code[20])
+        {
+            DataClassification = ToBeClassified;
+            
+        }
         
         field(2;"emp name"; text[100])
         {
@@ -68,10 +73,16 @@ table 50104 EmployeeTable
     
     keys
     {
-        key(Key1; "emp id")
+         key(Key1; "emp id")
         {
             Clustered = true;
         }
+        key(Key2; "emp code")
+        {
+            Clustered = false;
+        }
+       
+        
     }
     
     fieldgroups

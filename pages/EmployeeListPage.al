@@ -14,6 +14,11 @@ page 50102 EmployeePage
             
             repeater(EmployeeList)
             {
+
+                field("emp code"; rec."emp code")
+                {
+                    ApplicationArea = All;
+                }
                 field("emp id"; rec."emp id")
                 {
                     ApplicationArea = All;
