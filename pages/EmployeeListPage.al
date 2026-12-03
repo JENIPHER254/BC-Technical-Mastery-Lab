@@ -6,7 +6,7 @@ page 50102 EmployeePage
     SourceTable = EmployeeTable;
     Caption = 'Employee Learning List';
     CardPageId = EmployeeCardPage;
-    
+    Editable = false;
     layout
     {
         area(Content)
