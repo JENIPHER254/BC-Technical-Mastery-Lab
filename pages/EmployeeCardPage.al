@@ -71,8 +71,17 @@ page 50103 EmployeeCardPage
                 }
             }
         }
+        area(FactBoxes)
+        {
+            part(EmployeeDetailsPage; EmployeeDetailsPage)
+            {
+                ApplicationArea = All;
+                SubPageLink = "emp code" = field("emp code");
+            }
+        }
     }
 
+    
     actions
     {
         area(Processing)
