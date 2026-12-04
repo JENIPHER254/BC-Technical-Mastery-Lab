@@ -51,6 +51,16 @@ page 50133 CodeUnitExecute
                     MyProjectCodeunit.checkEmployeeElegibilityForPromotion(89, 3);
                 end;
             }
+            action(checkEmployeeEligibilityDynamic)
+            {
+                ApplicationArea = All;
+                Caption = 'Check Employee Eligibility Dynamic';
+
+                trigger OnAction()
+                begin
+                    MyProjectCodeunit.CheckEmployeeEligibilityForPromotionDynamic();
+                end;
+            }
         }
     }
 
