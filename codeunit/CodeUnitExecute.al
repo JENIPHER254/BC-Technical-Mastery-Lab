@@ -4,7 +4,7 @@ page 50133 CodeUnitExecute
     ApplicationArea = All;
     UsageCategory = Administration;
     caption = 'Add Two Numbers';
-    
+
     layout
     {
         area(Content)
@@ -12,11 +12,11 @@ page 50133 CodeUnitExecute
             group(Group)
             {
                 Caption = 'Group';
-                
+               
             }
         }
     }
-    
+
     actions
     {
         area(Processing)
@@ -25,15 +25,35 @@ page 50133 CodeUnitExecute
             {
                 ApplicationArea = All;
                 Caption = 'Additional Code Unit';
-                
+
                 trigger OnAction()
                 begin
-                    MyProjectCodeunit.Run();
+                    MyProjectCodeunit.add(1, 2);
+                end;
+            }
+            action(employeeAnnualSalary)
+            {
+                ApplicationArea = All;
+                Caption = 'Employee Annual Salary';
+
+                trigger OnAction()
+                begin
+                    MyProjectCodeunit.calculateAnnualSalary(23000.90);
+                end;
+            }
+            action(checkEmployeeEligibility)
+            {
+                ApplicationArea = All;
+                Caption = 'Check Employee Eligibility';
+
+                trigger OnAction()
+                begin
+                    MyProjectCodeunit.checkEmployeeElegibilityForPromotion(89, 3);
                 end;
             }
         }
     }
-    
+
     var
         // declare the codeunit here
         MyProjectCodeunit: Codeunit "ProjectCodeunit";
