@@ -7,12 +7,19 @@ page 50133 CodeUnitExecute
 
     layout
     {
+
         area(Content)
         {
             group(Group)
             {
                 Caption = 'Group';
-               
+                field("EmployeeName"; EmployeeName)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Employee Name';
+                    
+                }
+
             }
         }
     }
@@ -61,10 +68,26 @@ page 50133 CodeUnitExecute
                     MyProjectCodeunit.CheckEmployeeEligibilityForPromotionDynamic();
                 end;
             }
+            action(welcomeMessageDiplay)
+            {
+                applicationArea = All;
+                caption = 'Display Welcome Message';
+
+                trigger OnAction()
+                var
+                    welcomeDialog: Codeunit ProjectCodeunit;
+                begin
+                    welcomeDialog.setEmployeeName(EmployeeName);
+                    welcomeDialog.run();
+
+                end;
+            }
         }
     }
 
     var
         // declare the codeunit here
         MyProjectCodeunit: Codeunit "ProjectCodeunit";
+        EmployeeName: Text[100];
+ 
 }

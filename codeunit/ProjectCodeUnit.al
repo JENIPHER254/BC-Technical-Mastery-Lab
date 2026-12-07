@@ -1,5 +1,17 @@
 codeunit 50128 ProjectCodeUnit
 {
+    SingleInstance = true;
+
+    trigger OnRun()
+    var
+      
+    begin
+       
+        if Dialog.StrMenu('yes,no', 0, 'Do you want to personalize the welcome message ?') = 1 then begin
+            displayWelcomeMessageWithName(EmployeeName);
+        end else
+            displayWelcomeMessage();
+    end;
 
 
     procedure add(a: Integer; b: Integer)
@@ -56,8 +68,22 @@ codeunit 50128 ProjectCodeUnit
         end;
     end;
 
+    procedure displayWelcomeMessage()
+    begin
+        Message('Welcome to the AL management system')
+    end;
 
+    procedure displayWelcomeMessageWithName(name: text[50])
+    begin
+        Message('Welcome to the AL management system, %1', name)
+    end;
 
     var
         annualSalary: Decimal;
+        EmployeeName: Text[100];
+
+    procedure setEmployeeName(name: Text[100])
+    begin
+        EmployeeName := name;
+    end;
 }
