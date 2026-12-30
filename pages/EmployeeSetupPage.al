@@ -29,7 +29,11 @@ page 50107 EmployeeSetupCardPAGE
                     ApplicationArea = All;
                     description = 'Employee Code Nos';
                 }
-                
+                field ("Department ID" ; Rec."Department ID")
+                {
+                    ApplicationArea = All;
+                    Description = 'Employee Department Id';
+                }
                 }
             }
         }

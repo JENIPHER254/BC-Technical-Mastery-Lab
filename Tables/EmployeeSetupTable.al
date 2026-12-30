@@ -28,6 +28,13 @@ table 50105 EmployeeSetupTable
             Description = 'Employee code numbers associated with the setup.';
             TableRelation = "No. Series".Code;
         }
+        field(4; "Department ID"; code[20])
+        {
+            DataClassification = ToBeClassified;
+            Caption = 'Department ID';
+            Description = 'The Employee ID';
+            TableRelation = "No. Series".code;
+        }
     }
 
     keys
